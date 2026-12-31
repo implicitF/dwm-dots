@@ -1,0 +1,18 @@
+# the shell prompt, Tokyo Night
+format = "$directory$git_branch$git_status$cmd_duration$line_break$character"
+[directory]
+style = "bold blue"
+truncation_length = 4
+[git_branch]
+format = "[$branch]($style) "
+style = "purple"
+[git_status]
+style = "yellow"
+[cmd_duration]
+min_time = 3000
+format = "[$duration]($style)"
+style = "bright-black"
+[character]
+success_symbol = "[❯](purple)"
+error_symbol = "[❯](red)"
+vimcmd_symbol = "[❮](green)"

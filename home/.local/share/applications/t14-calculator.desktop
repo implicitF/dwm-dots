@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Calculator
+Comment=qalc
+Exec=@HOME@/.config/dwm/bin/apps calculator
+Icon=accessories-calculator
+Keywords=qalc;terminal;
+Categories=Utility;

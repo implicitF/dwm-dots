@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Music
+Comment=ncmpcpp
+Exec=@HOME@/.config/dwm/bin/apps music
+Icon=multimedia-audio-player
+Keywords=ncmpcpp;mpd;terminal;
+Categories=Utility;

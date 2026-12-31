@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Visualizer
+Comment=cava
+Exec=@HOME@/.config/dwm/bin/apps visualizer
+Icon=audio-x-generic
+Keywords=cava;terminal;
+Categories=Utility;

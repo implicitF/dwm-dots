@@ -1,0 +1,27 @@
+/* app launcher (Super+Space or the button at the left of the bar), Tokyo Night */
+configuration {
+  modes: [ drun ];
+  show-icons: true;
+  icon-theme: "Papirus-Dark";
+  terminal: "st";
+  drun-display-format: "{name}";
+  display-drun: "";
+  click-to-exit: true;
+  matching: "fuzzy";
+  sort: true;
+}
+@theme "/dev/null"
+* { bg: #1a1b26b8; dark: #16161e80; fg: #c0caf5; dim: #565f89; blue: #7aa2f7; line: #292e42; ink: #1a1b26;
+    font: "JetBrains Mono 11"; background-color: transparent; text-color: @fg; }
+window { location: northwest; anchor: northwest; x-offset: 10px; y-offset: 54px; width: 860px;
+  background-color: @bg; border: 2px; border-color: @blue; border-radius: 10px; }
+mainbox { padding: 14px; spacing: 12px; children: [ inputbar, listview ]; }
+inputbar { background-color: @dark; border-radius: 8px; padding: 10px 14px; spacing: 10px; children: [ prompt, entry ]; }
+prompt { text-color: @blue; font: "Symbols Nerd Font 12"; }
+entry { placeholder: "Search apps"; placeholder-color: @dim; cursor: text; }
+listview { columns: 3; lines: 9; spacing: 6px; fixed-columns: true; scrollbar: false; cycle: true; }
+element { padding: 8px 10px; spacing: 10px; border-radius: 8px; cursor: pointer; }
+element selected { background-color: @blue; }
+element-icon { size: 28px; cursor: inherit; }
+element-text { vertical-align: 0.5; cursor: inherit; }
+element-text selected { text-color: @ink; }

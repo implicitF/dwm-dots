@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Showcase
+Comment=The screenshot scene
+Exec=@HOME@/.config/dwm/bin/apps showcase
+Icon=applets-screenshooter
+Keywords=rice;terminal;
+Categories=Utility;

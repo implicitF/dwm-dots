@@ -1,0 +1,37 @@
+
+  #HOW IT WORKS#   Super is the Windows key: hold it and press the other key.
+  Windows place themselves: the main one on the left, the others stacked on the right.
+  The blue border shows where you type; it follows the mouse.
+  The numbers at the top left are workspaces, separate screens to spread windows over.
+  In the bar: click volume to mute, scroll on volume or brightness to change it.
+
+  #PROGRAMS#                                                #WINDOWS#
+  [Super Enter]          terminal                           [Super Q]              close
+  [Super Space]          apps, also the bar's button        [Super F]              full screen
+  [Super `]              drop-down terminal                 [Super Down/Up]        go to the next/previous
+  [Super W]              browser                            [Super Shift Down/Up]  move it in the order
+  [Super E]              files                              [Super Shift Enter]    make it the main window
+  [Super N]              networks                           [Super Shift Space]    float it or tile it
+  [Super X]              power menu, log out                [Super left-drag]      move it with the mouse
+  [Super Ctrl L]         lock                               [Super right-drag]     resize it with the mouse
+  [Print]                screenshot, whole screen
+  [Shift Print]          screenshot of an area              #WORKSPACES (one to nine)#
+                                                          [Super 1..9]           go there
+  #LAYOUT#                                                  [Super Shift 1..9]     send the window there
+  [Super T]              side by side (normal)              [Super Tab]            back to the last one
+  [Super M]              one window at a time               [Super 0]              show every window
+  [Super Shift F]        all floating
+  [Super Left/Right]     move the split                     #DWM#
+  [Super I]              more main windows                  [Super F1]             this sheet
+  [Super Shift I]        fewer main windows                 [Super Ctrl R]         restart dwm, keep windows
+  [Super G]              gaps on or off                     [Super Shift E]        log out
+  [Super B]              hide or show the bar
+
+  [Super A]  terminal apps menu    [Super Y]  files (yazi)    [Super C]  music (ncmpcpp)
+  [Super V]  clipboard history    [Super Shift N]  night light    [Super Shift M]  missed notifications
+  [Super P]  power mode (also a click on the battery)    [Super Shift W]  wallpaper menu
+  [Super Shift A]  animated wallpapers on/off              [Super ] or [ ]  next / previous wallpaper
+  [Firefox]  Ctrl Alt G makes this website solid, or see-through again
+  [Terminal]  wheel or Shift Page Up/Down scrolls back, Ctrl Shift C/V copies and pastes.
+
+  Press any key to close.

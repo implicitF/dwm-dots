@@ -1,0 +1,9 @@
+#!/bin/bash
+# brightness up|down: through systemd-logind, so no root and no brightnessctl
+for d in /sys/class/backlight/*; do [ -e "$d/brightness" ] && break; done; [ -e "$d/brightness" ] || exit 1
+m=$(< "$d/max_brightness"); c=$(< "$d/brightness"); s=$((m / 20))
+case ${1:-} in up) n=$((c + s)) ;; down) n=$((c - s)) ;; *) echo "use: brightness up|down" >&2; exit 2 ;; esac
+[ $n -gt "$m" ] && n=$m; [ $n -lt $((m / 100)) ] && n=$((m / 100))
+busctl call org.freedesktop.login1 /org/freedesktop/login1/session/auto org.freedesktop.login1.Session SetBrightness ssu backlight "${d##*/}" $n || exit 1
+pkill -RTMIN+3 -x -u "$UID" dwmblocks
+p=$(((n * 100 + m / 2) / m)); dunstify -a brightness -t 1200 -h string:x-dunst-stack-tag:osd -h int:value:$p "Brightness $p%"

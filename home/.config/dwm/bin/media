@@ -1,0 +1,6 @@
+#!/bin/bash
+# media toggle|next|prev: the play keys. A player that is running (browser, mpv) goes first, otherwise the music player (mpd)
+export MPD_HOST=$HOME/.local/share/mpd/socket
+case ${1:-} in toggle) a=play-pause ;; next) a=next ;; prev) a=previous ;; *) exit 2 ;; esac
+[ "$(playerctl status 2>/dev/null)" ] && exec playerctl "$a"
+exec mpc -q "$1"

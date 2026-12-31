@@ -1,0 +1,38 @@
+#!/bin/bash
+# wallpaper menu: pick one (Super+Shift+W)     wallpaper toggle: animated on/off (Super+Shift+A)
+# wallpaper next | prev: Super+] and Super+[, through the videos when animated is on, through the photos when it is off
+# wallpaper NAME: photo (wallpaper.png) or any file in ../wallpapers, without the ending     wallpaper start: at login
+# Videos play only with the charger in; on battery you see the last photo.
+D=$(cd "${0%/*}/.." && pwd); V=$D/wallpapers; S=${XDG_STATE_HOME:-$HOME/.local/state}/dwm; mkdir -p "$S"
+exec 9>"$S/wallpaper.lock"; [ "${1:-menu}" = menu ] || flock -w 5 9 || exit 1
+names() { for f in "$V"/*; do case $1:${f##*.} in video:mp4|video:webm|video:mkv|photo:jpg|photo:jpeg|photo:png) f=${f##*/}; echo "${f%.*}";; esac; done; }
+videos() { names video; }
+photos() { echo photo; names photo; }
+file() { [ "$1" = photo ] && echo "$D/wallpaper.png" && return; for f in "$V/$1".*; do [ -e "$f" ] && echo "$f" && return; done; }
+has() { "$1" | grep -qxF -- "$2"; }
+say() { dunstify -t 2000 -h string:x-dunst-stack-tag:wallpaper "$@"; }
+now=$(cat "$S/wallpaper" 2>/dev/null); has videos "$now" || has photos "$now" || now=photo
+still=$(cat "$S/wallpaper-photo" 2>/dev/null); has photos "$still" || still=photo
+video=$(cat "$S/wallpaper-video" 2>/dev/null); has videos "$video" || video=$(videos | head -1)
+kind=photos; has videos "$now" && kind=videos
+
+w=${1:-menu}; start=0
+case $w in
+menu) w=$({ videos | sed 's/$/  (animated)/'; photos; } | awk -v n="$now" '{print $0 ($1==n ? "  (now)" : "")}' | dmenu -i -l 21 -p wallpaper); w=${w%%  (*}
+      [ -n "$w" ] || exit 0; exec 9>&-; exec "$0" "$w" ;;
+toggle) [ $kind = videos ] && w=$still || w=$video ;;
+next) w=$({ $kind; $kind; } | grep -xF -A1 -m1 -- "$now" | tail -1) ;;
+prev) w=$({ $kind; $kind; } | tac | grep -xF -A1 -m1 -- "$now" | tail -1) ;;
+start) start=1; w=$now ;;
+esac
+[ -n "$w" ] || exit 0
+if has videos "$w"; then new=videos; elif has photos "$w"; then new=photos; still=$w; else echo "no such wallpaper: $w" >&2; exit 2; fi
+
+if [ $start = 0 ]; then echo "$w" > "$S/wallpaper"; [ $new = videos ] && echo "$w" > "$S/wallpaper-video" || echo "$w" > "$S/wallpaper-photo"; fi
+feh --no-fehbg --bg-fill "$(file "$still")"
+if pkill -x -u "$UID" livewall; then for _ in $(seq 30); do pgrep -x -u "$UID" livewall >/dev/null || break; sleep .1; done; fi
+[ $new = videos ] && setsid -f "$HOME/.local/bin/livewall" "$(file "$w")" >/dev/null 2>&1 9>&-
+setsid -f "$D/bin/lockpic" all >/dev/null 2>&1 9>&-      # new wallpapers get their lock screen picture
+[ $start = 1 ] && exit 0
+note=; [ $new = photos ] || [ "$(cat /sys/class/power_supply/AC/online 2>/dev/null)" != 0 ] || note="It plays when the charger is plugged in"
+[ $new = videos ] && say "Animated: $w" "$note" 9>&- || say "Photo: $w" 9>&-

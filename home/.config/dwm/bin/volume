@@ -1,0 +1,14 @@
+#!/bin/bash
+# volume up|down|mute|mic: changes it, shows it on screen, refreshes the bar at once
+O=@DEFAULT_AUDIO_SINK@ I=@DEFAULT_AUDIO_SOURCE@
+osd() { dunstify -a volume -t 1200 -h string:x-dunst-stack-tag:osd "$@"; }
+case ${1:-} in
+  up) wpctl set-mute $O 0; wpctl set-volume -l 1 $O 5%+ ;;
+  down) wpctl set-volume $O 5%- ;;
+  mute) wpctl set-mute $O toggle ;;
+  mic) wpctl set-mute $I toggle; case $(wpctl get-volume $I) in *MUTED*) osd "Microphone off" ;; *) osd "Microphone on" ;; esac; exit ;;
+  *) echo "use: volume up|down|mute|mic" >&2; exit 2 ;;
+esac
+pkill -RTMIN+4 -x -u "$UID" dwmblocks
+v=$(wpctl get-volume $O); p=$(awk '{printf "%d", $2 * 100 + 0.5}' <<<"$v")
+case $v in *MUTED*) osd "Sound off" ;; *) osd -h int:value:"$p" "Volume $p%" ;; esac

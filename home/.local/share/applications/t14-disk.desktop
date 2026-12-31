@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Disk usage
+Comment=ncdu
+Exec=@HOME@/.config/dwm/bin/apps disk
+Icon=disk-usage-analyzer
+Keywords=ncdu;terminal;
+Categories=Utility;

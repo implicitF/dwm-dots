@@ -1,0 +1,10 @@
+#!/bin/bash
+# cable, Wi-Fi strength or offline, and a shield when a VPN is up
+. "${0%/*}/lib.sh"
+for n in /sys/class/net/*; do
+  [ -e "$n/tun_flags" ] || grep -q DEVTYPE=wireguard "$n/uevent" 2>/dev/null || continue
+  case ${n##*/} in virbr*|vnet*|docker*) ;; *) seg "$green" '\uf132' VPN; printf '  '; break ;; esac
+done
+for n in /sys/class/net/en*; do [ "$(cat "$n/carrier" 2>/dev/null)" = 1 ] && { seg "$cyan" '\uf0e8' cable; exit; }; done
+q=$(awk '/^ *wl/{printf "%d", $3 * 100 / 70}' /proc/net/wireless)
+if [ -n "$q" ]; then seg "$cyan" '\uf1eb' "$((q > 100 ? 100 : q))%"; else seg "$red" '\uf127' offline; fi

@@ -1,0 +1,33 @@
+--- a/config.def.h
++++ b/config.def.h
+@@ -13,6 +13,7 @@
+ 	[SchemeSel] = { "#eeeeee", "#005577" },
+ 	[SchemeOut] = { "#000000", "#00ffff" },
+ };
++static int menuwidth = 0;                   /* if nonzero, a centred box this wide */
+ /* -l option; if nonzero, dmenu uses vertical list with given number of lines */
+ static unsigned int lines      = 0;
+ 
+--- a/dmenu.c
++++ b/dmenu.c
+@@ -633,7 +633,7 @@
+ 	utf8 = XInternAtom(dpy, "UTF8_STRING", False);
+ 
+ 	/* calculate menu geometry */
+-	bh = drw->fonts->h + 2;
++	bh = drw->fonts->h + 12;
+ 	lines = MAX(lines, 0);
+ 	mh = (lines + 1) * bh;
+ #ifdef XINERAMA
+@@ -676,6 +676,11 @@
+ 		y = topbar ? 0 : wa.height - mh;
+ 		mw = wa.width;
+ 	}
++	if (menuwidth > 0 && !embed) { /* a box in the middle of the screen */
++		x += MAX(0, (mw - menuwidth) / 2);
++		y = MAX(0, ((topbar ? DisplayHeight(dpy, screen) : y + mh) - mh) / 3);
++		mw = MIN(mw, menuwidth);
++	}
+ 	promptw = (prompt && *prompt) ? TEXTW(prompt) - lrpad / 4 : 0;
+ 	inputw = mw / 3; /* input width: ~33% of monitor width */
+ 	match();

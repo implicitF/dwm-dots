@@ -1,0 +1,24 @@
+#!/bin/bash
+# lock: locks the screen. Type the password and press Enter, or touch the fingerprint reader.
+# After 5 wrong fingers only the password works. The reader is only listened to while the screen is locked.
+D=$HOME/.config/dwm; R=$(mktemp -p "$XDG_RUNTIME_DIR" lock.XXXXXX)
+P=$("$D/bin/lockpic" 2>/dev/null); [ -s "$P" ] || P=$D/lock.png      # matches the wallpaper
+i3lock --nofork -i "$P" -c 1a1b26 -e -f & L=$!
+[ -z "${XSS_SLEEP_LOCK_FD:-}" ] || exec {XSS_SLEEP_LOCK_FD}<&-      # only i3lock may hold up sleep
+
+finger() {
+  local bad=0 err=0 V
+  trap 'kill $V 2>/dev/null; exit' TERM
+  while [ $bad -lt 5 ] && [ $err -lt 20 ] && kill -0 $L 2>/dev/null; do
+    fprintd-verify >"$R" 2>&1 & V=$!
+    wait $V
+    if grep -q 'verify-match' "$R"; then kill $L; return
+    elif grep -q 'verify-no-match' "$R"; then bad=$((bad + 1))
+    else err=$((err + 1)); sleep 3; fi
+  done
+}
+F=; ! command -v fprintd-verify >/dev/null || { finger & F=$!; }
+trap 'kill $L' TERM
+while kill -0 $L 2>/dev/null; do wait $L; done
+[ -z "$F" ] || kill $F 2>/dev/null
+rm -f "$R"

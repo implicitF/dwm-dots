@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=News
+Comment=newsboat
+Exec=@HOME@/.config/dwm/bin/apps news
+Icon=internet-news-reader
+Keywords=newsboat;rss;terminal;
+Categories=Utility;

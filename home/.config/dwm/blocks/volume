@@ -1,0 +1,6 @@
+#!/bin/bash
+# sound level (refreshed by the volume keys: signal 4)
+. "${0%/*}/lib.sh"
+v=$(timeout 2 wpctl get-volume @DEFAULT_AUDIO_SINK@ 2>/dev/null) || { seg "$dim" '\uf026' '--'; exit; }
+p=$(awk '{printf "%d", $2 * 100 + 0.5}' <<<"$v")
+case $v in *MUTED*) seg "$dim" '\uf026' off ;; *) seg "$green" '\uf028' "$p%" ;; esac

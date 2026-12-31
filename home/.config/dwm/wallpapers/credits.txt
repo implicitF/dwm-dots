@@ -1,0 +1,23 @@
+city.mp4: "Atop the city of Tokyo at night", https://mixkit.co/free-stock-video/atop-the-city-of-tokyo-at-night-4455/ (Mixkit Free License)
+rain.mp4: "Raindrops on a window with blurred lights in the background", https://mixkit.co/free-stock-video/raindrops-on-a-window-with-blurred-lights-in-the-background-99839/ (Mixkit Free License)
+bridge.mp4: "City of Tokyo at night", https://mixkit.co/free-stock-video/city-of-tokyo-at-night-4383/ (Mixkit)
+bokeh.mp4: "Raindrops on glass with blurred city lights in the background", https://mixkit.co/free-stock-video/raindrops-on-glass-with-blurred-city-lights-in-the-background-99834/ (Mixkit)
+lasers.mp4: ESO/Daniele Gasparri (astroatacama.com), CC BY 4.0, https://www.eso.org/public/videos/paranal-gasparri-tl-10/
+galaxy.mp4: ESO/Daniele Gasparri (astroatacama.com), CC BY 4.0, https://www.eso.org/public/videos/paranal-gasparri-tl-19/
+moon.mp4: ESO/Daniele Gasparri (astroatacama.com), CC BY 4.0, https://www.eso.org/public/videos/paranal-gasparri-tl-2/
+milky-way.mp4: ESO/B. Tafreshi (twanight.org), CC BY 4.0, https://www.eso.org/public/videos/uhd_bt_paranal_03/
+desert-stars.mp4: ESO/B. Tafreshi (twanight.org), CC BY 4.0, https://www.eso.org/public/videos/uhd_bt_paranal_04/
+observatory.mp4: ESO/B. Tafreshi (twanight.org), CC BY 4.0, https://www.eso.org/public/videos/bt_lasilla2_ntt/
+The videos are real footage, slowed down, made into loops and recoloured a little.
+
+fuji-stars.jpg: "Mount Fuji at night" by muroi8210, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_night.jpg
+shibuya-neon.jpg: "Shibuya night unsplash" by Andre Benz, CC0, https://commons.wikimedia.org/wiki/File:Shibuya_night_unsplash.jpg
+highway.jpg: "Tokyo Wangan Highway (52995843250)" by Raita Futo from Tokyo, Japan, CC BY 2.0, https://commons.wikimedia.org/wiki/File:Tokyo_Wangan_Highway_(52995843250).jpg
+yokohama-dusk.jpg: "Minato-mirai from Yamashita Park at night" by Takuro1202, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Minato-mirai_from_Yamashita_Park_at_night.jpg
+yokohama-night.jpg: "The night view of Minato Mirai 21 - 4" by Kakidai, CC BY-SA 4.0, https://commons.wikimedia.org/wiki/File:The_night_view_of_Minato_Mirai_21_-_4.jpg
+hong-kong.jpg: "Vista del Puerto de Victoria desde Sky100, Hong Kong, 2013-08-09, DD 10" by Diego Delso, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Vista_del_Puerto_de_Victoria_desde_Sky100,_Hong_Kong,_2013-08-09,_DD_10.JPG
+shinjuku.jpg: "Shinjuku Station South Entrance area at night, Tokyo, Japan (2015-01-24 by calvision @Pixabay 617590)" by 康 复 (calvision) from Tokyo, Japan, CC0, https://commons.wikimedia.org/wiki/File:Shinjuku_Station_South_Entrance_area_at_night,_Tokyo,_Japan_(2015-01-24_by_calvision_@Pixabay_617590).jpg
+tokyo-lights.jpg: "Tokyo by night 2011" by Nalilord, CC BY-SA 3.0, https://commons.wikimedia.org/wiki/File:Tokyo_by_night_2011.jpg
+tokyo-tower.jpg: "Tokyo Tower, Minato City" by David Kernan, CC BY 4.0, https://commons.wikimedia.org/wiki/File:Tokyo_Tower,_Minato_City.jpg
+fuji-village.jpg: "Mount Fuji at night, Kawaguchiko" by Sergiy Galyonkin, CC BY-SA 2.0, https://commons.wikimedia.org/wiki/File:Mount_Fuji_at_night,_Kawaguchiko.jpg
+The photos are cropped to 1920x1200.

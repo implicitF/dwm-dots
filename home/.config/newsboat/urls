@@ -1,0 +1,5 @@
+https://www.gentoo.org/feeds/news.xml gentoo "~Gentoo news"
+https://planet.gentoo.org/atom.xml gentoo "~Planet Gentoo"
+https://lwn.net/headlines/rss linux "~LWN"
+https://www.phoronix.com/rss.php linux "~Phoronix"
+https://suckless.org/atom.xml linux "~suckless"

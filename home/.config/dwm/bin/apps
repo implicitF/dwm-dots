@@ -1,0 +1,30 @@
+#!/bin/bash
+# apps: menu of the terminal programs (Super+A), or straight to one: apps files|music|...
+D=${0%/*}; export PATH=$HOME/.local/bin:$PATH EDITOR=nvim
+t() { local n=$1; shift; exec st -t "$n" -e "$@"; }
+f() { local n=$1 g=$2; shift 2; exec st -n st-float -t "$n" -g "$g" -e "$@"; }
+music() { export MPD_HOST=$HOME/.local/share/mpd/socket; mkdir -p "$HOME/.local/share/mpd/playlists"
+  pgrep -x -u "$UID" mpd >/dev/null || mpd "$HOME/.config/mpd/mpd.conf"; }
+w=${1:-$(printf '%s\n' files music visualizer mixer bluetooth network calendar news editor git monitor disk calculator info clock matrix pipes showcase | dmenu -i -l 18 -p apps)}
+case $w in
+  files) t files yazi ;;
+  music) music; t music ncmpcpp ;;
+  visualizer) t visualizer cava ;;
+  mixer) f mixer 110x30 wiremix ;;
+  bluetooth) f bluetooth 100x32 bluetui ;;
+  network) BUTTON=1 exec "$D/click" network ;;
+  calendar) t calendar calcurse ;;
+  news) t news newsboat ;;
+  editor) t editor nvim ;;
+  git) cd "$(dirname "$(find "$HOME" -maxdepth 5 -name .git -not -path '*/.cache/*' 2>/dev/null | sort | dmenu -i -l 12 -p repository)")" && [ "$PWD" != "$HOME" ] && t git tig ;;
+  monitor) t monitor btop ;;
+  disk) t disk ncdu "$HOME" ;;
+  calculator) f calculator 70x18 qalc ;;
+  info) f info 84x22 sh -c 'fastfetch; read -r _' ;;
+  clock) f clock 60x12 tty-clock -c -s -C 4 ;;
+  matrix) t matrix cmatrix -b -C blue ;;
+  pipes) t pipes pipes.sh -p 3 -t 1 -c 4 -c 5 -c 6 ;;
+  showcase) # the screenshot scene, on the workspace you are on
+    for a in 'monitor -e btop' 'info -e sh -c "sleep 1.8; clear; fastfetch; read -r _"' 'visualizer -e cava' 'clock -e sh -c "sleep 1.8; exec tty-clock -c -s -C 4"'; do
+      eval "setsid -f st -t $a" >/dev/null 2>&1; sleep .5; done ;;
+esac

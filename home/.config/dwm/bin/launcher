@@ -1,0 +1,4 @@
+#!/bin/bash
+# launcher: all programs with icons, type to search (Super+Space or the bar's button). A second call closes it.
+pkill -x -u "$UID" rofi && exit
+exec rofi -show drun -config "${0%/*}/../launcher.rasi"

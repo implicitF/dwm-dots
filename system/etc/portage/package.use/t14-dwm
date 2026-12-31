@@ -1,0 +1,4 @@
+# dwm desktop on the T14 (2026-12-29)
+x11-misc/dmenu savedconfig xinerama
+x11-terms/st savedconfig
+x11-misc/picom -doc

@@ -1,0 +1,3 @@
+#!/bin/bash
+# the dwm session: your own ~/.xinitrc
+exec "$HOME/.xinitrc"

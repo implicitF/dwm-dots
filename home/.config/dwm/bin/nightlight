@@ -1,0 +1,7 @@
+#!/bin/bash
+# nightlight: turns the evening warm colours off or on again (Super+Shift+N). Times: ../redshift.conf
+S=$XDG_RUNTIME_DIR/dwm-nightlight-off
+pgrep -x -u "$UID" redshift >/dev/null || { setsid -f redshift -c "${0%/*}/../redshift.conf" >/dev/null 2>&1; rm -f "$S"; dunstify -t 1500 -h string:x-dunst-stack-tag:night "Night light on" "warm from 20:00"; exit; }
+pkill -USR1 -x -u "$UID" redshift
+if [ -e "$S" ]; then rm -f "$S"; dunstify -t 1500 -h string:x-dunst-stack-tag:night "Night light on" "warm from 20:00"
+else touch "$S"; dunstify -t 1500 -h string:x-dunst-stack-tag:night "Night light off"; fi

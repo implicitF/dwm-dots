@@ -1,0 +1,21 @@
+#!/bin/bash
+# powermode eco|balanced|performance   sets the power mode and remembers it for what the laptop runs on now
+# powermode menu                       asks (Super+P, or a click on the battery in the bar)
+# powermode auto                       applies the remembered mode; the battery module runs this when the charger changes
+# Remembered separately for charger and battery; at first performance on the charger, eco on battery.
+[ "$(cat /sys/class/power_supply/AC/online 2>/dev/null)" = 0 ] && on=battery || on=charger
+F=${XDG_STATE_HOME:-$HOME/.local/state}/dwm/powermode-$on
+now=$(powerprofilesctl get)
+case ${1:-} in
+  menu) line() { [ "$now" = "$1" ] && echo "$2  (now)" || echo "$2"; }
+    m=$( { line power-saver "Eco: quiet, cool, longest battery"; line balanced "Balanced: everyday use"; line performance "Performance: full speed, for compiling"; } | dmenu -i -l 3 -p "on $on") || exit 0
+    case $m in Eco*) m=eco ;; Bal*) m=balanced ;; Perf*) m=performance ;; *) exit 0 ;; esac ;;
+  auto) m=$(cat "$F" 2>/dev/null); [ -n "$m" ] || { [ $on = battery ] && m=eco || m=performance; } ;;
+  eco|balanced|performance) m=$1 ;;
+  *) echo "use: powermode eco|balanced|performance|menu|auto (now: $now)" >&2; exit 2 ;;
+esac
+[ "$m" = eco ] && p=power-saver || p=$m
+powerprofilesctl set "$p" || { dunstify -u critical -a power "Power mode not changed"; exit 1; }
+[ "$1" = auto ] || { mkdir -p "${F%/*}"; echo "$m" > "$F"; }
+pkill -RTMIN+5 -x -u "$UID" dwmblocks
+dunstify -a power -t 2000 -h string:x-dunst-stack-tag:power "Power mode: $m" "on $on"

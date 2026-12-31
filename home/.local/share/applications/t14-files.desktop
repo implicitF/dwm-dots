@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Yazi
+Comment=Files in the terminal
+Exec=@HOME@/.config/dwm/bin/apps files
+Icon=system-file-manager
+Keywords=files;terminal;
+Categories=Utility;

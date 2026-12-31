@@ -1,0 +1,7 @@
+appearance.calendarview=monthly
+appearance.theme=blue on default
+appearance.layout=1
+appearance.notifybar=yes
+format.inputdate=3
+general.firstdayofweek=sunday
+general.autosave=yes

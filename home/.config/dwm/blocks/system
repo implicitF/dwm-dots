@@ -1,0 +1,11 @@
+#!/bin/bash
+# processor use since the last run, temperature, memory in use
+. "${0%/*}/lib.sh"
+read -r _ u n s i w q f t _ < /proc/stat; all=$((u + n + s + i + w + q + f + t)); idle=$((i + w))
+read -r pa pi 2>/dev/null < "$R/dwm-cpu" || { pa=0 pi=0; }
+echo "$all $idle" > "$R/dwm-cpu"
+use=$((all > pa ? 100 - 100 * (idle - pi) / (all - pa) : 0))
+for h in /sys/class/hwmon/hwmon*; do [ "$(< "$h/name")" = k10temp ] && temp=$(($(< "$h/temp1_input") / 1000)) && break; done
+mem=$(awk '/^MemTotal/{t=$2} /^MemAvailable/{a=$2} END{printf "%.1fG", (t-a)/1048576}' /proc/meminfo)
+c=$blue; [ $use -ge 85 ] && c=$red; k=$yellow; [ "${temp:-0}" -ge 85 ] && k=$red
+seg "$c" '\uf2db' "$use%"; printf '  '; seg "$k" '\uf2c9' "${temp:-?}°"; printf '  '; seg "$purple" '\uefc5' "$mem"

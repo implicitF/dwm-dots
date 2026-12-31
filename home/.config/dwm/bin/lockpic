@@ -1,0 +1,19 @@
+#!/bin/bash
+# lockpic: print the lock screen picture that matches the wallpaper on screen now (bin/lock uses it)
+# lockpic all: make the ones that are missing or older than their wallpaper. They are kept in ~/.cache/dwm/lock.
+# Each one is the wallpaper (for a video: one frame of it), blurred and darkened.
+D=$(cd "${0%/*}/.." && pwd); V=$D/wallpapers; C=${XDG_CACHE_HOME:-$HOME/.cache}/dwm/lock; S=${XDG_STATE_HOME:-$HOME/.local/state}/dwm
+file() { [ "$1" = photo ] && echo "$D/wallpaper.png" && return; for f in "$V/$1".*; do [ -e "$f" ] && echo "$f" && return; done; }
+make() { # name
+  local f t; f=$(file "$1"); [ -n "$f" ] || return; [ "$C/$1.png" -nt "$f" ] && return
+  mkdir -p "$C"; t=$(mktemp "$C/.XXXXXX.png"); local at=(); case $f in *.mp4|*.webm|*.mkv) at=(-ss 3);; esac
+  nice ffmpeg -nostdin -v error -y "${at[@]}" -i "$f" -frames:v 1 -vf "scale=1920:1200:force_original_aspect_ratio=increase,crop=1920:1200,gblur=sigma=14,eq=saturation=0.9,format=rgb24,lutrgb=r=val*0.55:g=val*0.55:b=val*0.55" "$t" && mv "$t" "$C/$1.png" || rm -f "$t"
+}
+if [ "$1" = all ]; then
+  make photo; for f in "$V"/*; do case $f in *.mp4|*.webm|*.mkv|*.jpg|*.jpeg|*.png) f=${f##*/}; make "${f%.*}";; esac; done; exit 0
+fi
+# a video counts only while it is really on screen (on battery the photo is)
+p=$(pgrep -x -u "$UID" livewall | head -1)
+if [ -n "$p" ] && pgrep -x -P "$p" mpv >/dev/null; then w=$(cat "$S/wallpaper" 2>/dev/null); else w=$(cat "$S/wallpaper-photo" 2>/dev/null); fi
+w=${w:-photo}
+if [ -s "$C/$w.png" ]; then echo "$C/$w.png"; else echo "$D/lock.png"; fi

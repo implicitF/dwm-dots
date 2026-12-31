@@ -1,0 +1,6 @@
+[Desktop Entry]
+Type=XSession
+Name=dwm
+Comment=dwm, Tokyo Night
+Exec=/usr/local/bin/t14-dwm
+DesktopNames=dwm

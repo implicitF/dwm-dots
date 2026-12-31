@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Mixer
+Comment=wiremix
+Exec=@HOME@/.config/dwm/bin/apps mixer
+Icon=multimedia-volume-control
+Keywords=wiremix;volume;sound;terminal;
+Categories=Utility;

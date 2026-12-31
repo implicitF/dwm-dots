@@ -1,0 +1,10 @@
+#!/bin/bash
+# the cheat sheet (cheatsheet.txt) in a window; the bar's "keys" button and Super+F1 open it, any key closes it
+F=$HOME/.config/dwm/cheatsheet.txt
+if [ "${1:-}" = show ]; then
+  b=$'\e[1;34m' p=$'\e[1;35m' n=$'\e[0m'
+  printf '\e[?25l\e[2J\e[H'; sed -E "s/\[([^]]*)\]/$b\1$n/g; s/#([^#]*)#/$p\1$n/g" "$F"
+  read -rsn1; exit
+fi
+pkill -f 'st -n st-float -t cheat-sheet' && exit   # already open: close it
+exec st -n st-float -t cheat-sheet -g 112x36 -e "$0" show

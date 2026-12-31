@@ -1,0 +1,5 @@
+#!/bin/bash
+# shot screen|area: saves to ~/Pictures/Screenshots and copies it
+f=$HOME/Pictures/Screenshots/Screenshot_$(date +%Y%m%d_%H%M%S).png; mkdir -p "${f%/*}"
+case ${1:-} in screen) maim -u "$f" ;; area) maim -u -s -b 2 -c 0.48,0.64,0.97 "$f" ;; *) echo "use: shot screen|area" >&2; exit 2 ;; esac || { rm -f "$f"; exit 1; }
+xclip -selection clipboard -t image/png "$f"; dunstify -a screenshot -t 3000 -i "$f" "Screenshot saved" "${f##*/}, also copied"

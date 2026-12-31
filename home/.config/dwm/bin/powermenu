@@ -1,0 +1,11 @@
+#!/bin/bash
+# lock, log out, sleep, restart, shut down. Sleep is offered only while the system allows it.
+can=$(busctl call org.freedesktop.login1 /org/freedesktop/login1 org.freedesktop.login1.Manager CanSuspend 2>/dev/null)
+m=$(printf '%s\n' Lock "Log out"; [[ $can == *'"yes"'* ]] && echo Sleep; printf '%s\n' Restart "Shut down")
+case $(dmenu -i -l 5 -p power <<<"$m") in
+  Lock) loginctl lock-session ;;
+  "Log out") pkill -TERM -x -u "$UID" dwm ;;
+  Sleep) systemctl suspend ;;
+  Restart) systemctl reboot ;;
+  "Shut down") systemctl poweroff ;;
+esac

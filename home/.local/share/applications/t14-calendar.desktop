@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Calendar
+Comment=calcurse
+Exec=@HOME@/.config/dwm/bin/apps calendar
+Icon=calendar
+Keywords=calcurse;terminal;
+Categories=Utility;

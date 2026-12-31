@@ -1,0 +1,6 @@
+# terminal apps for the dwm desktop
+media-sound/mpd ~amd64
+media-sound/wiremix ~amd64
+net-wireless/bluetui ~amd64
+app-shells/starship ~amd64
+app-misc/tty-clock ~amd64

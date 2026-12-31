@@ -1,0 +1,21 @@
+#!/bin/bash
+# click MODULE: a click on the bar (BUTTON 1 left, 2 middle, 3 right, 4/5 wheel)
+D=${0%/*}
+export NEWT_COLORS='root=white,black border=blue,black window=white,black shadow=black,black title=brightmagenta,black button=black,blue actbutton=black,brightmagenta compactbutton=white,black listbox=white,black actlistbox=black,blue actsellistbox=black,blue sellistbox=blue,black label=white,black entry=white,black textbox=white,black checkbox=white,black actcheckbox=black,blue helpline=white,black roottext=white,black emptyscale=black,black disentry=gray,black'   # nmtui in Tokyo Night
+term() { exec st -n st-float -g 100x32 -e "$@"; }
+case ${1:-}:${BUTTON:-1} in
+  system:*) command -v btop >/dev/null && term btop; term top ;;
+  network:3) exec nm-connection-editor ;;
+  network:*) term nmtui ;;
+  brightness:4) exec "$D/brightness" up ;;
+  brightness:1) exec "$D/nightlight" ;;
+  brightness:5) exec "$D/brightness" down ;;
+  volume:3) exec pavucontrol ;;
+  volume:4) exec "$D/volume" up ;;
+  volume:5) exec "$D/volume" down ;;
+  volume:*) exec "$D/volume" mute ;;
+  battery:3) exec "$D/powermenu" ;;
+  battery:*) exec "$D/powermode" menu ;;
+  clock:3) exec dunstctl history-pop ;;
+  clock:*) dunstify -a clock -h string:x-dunst-stack-tag:cal "$(date '+%A %d %B %Y')" "$(cal | tail -n +2)" ;;
+esac

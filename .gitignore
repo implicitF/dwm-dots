@@ -1,0 +1,9 @@
+# built programs, and wallpapers that are too large for here
+*.o
+/home/.local/src/dwm-flexipatch/dwm
+/home/.local/src/dwmblocks/dwmblocks
+/home/.local/src/livewall/livewall
+*.mp4
+*.webm
+*.mkv
+/.new.*

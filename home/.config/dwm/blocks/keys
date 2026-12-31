@@ -1,0 +1,8 @@
+#!/bin/bash
+# keyboard layout, red CAPS while Caps Lock is on; a click opens the cheat sheet
+. "${0%/*}/lib.sh"
+l=$(setxkbmap -query 2>/dev/null | awk '/^layout/{print $2}')
+case $(xset q 2>/dev/null) in
+  *"Caps Lock:   on"*) seg "$red" '\uf11c' "keys CAPS" ;;
+  *) seg "$purple" '\uf11c' "keys ${l:-?}" ;;
+esac

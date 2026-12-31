@@ -1,0 +1,6 @@
+#!/bin/bash
+# effects: runs picom (glass, animations) and starts it again if it stops. effects restart: after changing picom.conf
+C=$HOME/.config/dwm/picom.conf
+[ "${1:-}" != restart ] || { pkill -x -u "$UID" picom && sleep 2; pgrep -x -u "$UID" picom >/dev/null || setsid -f "$0"; exit; }
+exec 9>"$XDG_RUNTIME_DIR/dwm-effects.lock"; flock -n 9 || exit 0
+n=0; while [ $n -lt 5 ]; do s=$SECONDS; picom --config "$C" 9>&-; xset q >/dev/null 2>&1 || exit; [ $((SECONDS - s)) -gt 60 ] && n=0; n=$((n + 1)); sleep 1; done

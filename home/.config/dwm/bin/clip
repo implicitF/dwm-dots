@@ -1,0 +1,5 @@
+#!/bin/bash
+# clip: the last things you copied, pick one to paste with Ctrl+V (Super+V). clip clear: forget them all
+export CM_LAUNCHER=dmenu
+[ "${1:-}" = clear ] && { clipdel -d '.*'; dunstify -t 1500 "Clipboard history cleared"; exit; }
+exec clipmenu -i -l 12 -p clipboard

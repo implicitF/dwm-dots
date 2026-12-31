@@ -1,0 +1,13 @@
+#!/bin/bash
+# Builds dwm and dwmblocks (~/.local/src) and dmenu and st (Portage, settings in /etc/portage/savedconfig),
+# installs them (asks for your password), then restarts dwm and the bar. Windows stay open.
+# Stops at the first error, before anything is restarted. Open terminals keep the old st.
+set -e; S=$HOME/.local/src
+for p in dwm-flexipatch dwmblocks; do make -C "$S/$p" clean >/dev/null; make -C "$S/$p"; done
+sudo emerge --oneshot --usepkg=n --getbinpkg=n x11-misc/dmenu x11-terms/st
+sudo install -m755 "$S/dwm-flexipatch/dwm" "$S/dwmblocks/dwmblocks" /usr/local/bin/
+if [ -n "$DISPLAY" ] && pkill -HUP -x -u "$UID" dwm; then
+  pkill -x -u "$UID" dwmblocks || true; sleep 1
+  setsid -f dwmblocks >/dev/null 2>&1
+  echo "Done. dwm and the bar were restarted."
+else echo "Done. dwm isn't running here; the new version starts at the next login."; fi

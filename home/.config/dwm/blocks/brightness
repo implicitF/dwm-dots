@@ -1,0 +1,4 @@
+#!/bin/bash
+# screen brightness (refreshed by the brightness keys: signal 3)
+. "${0%/*}/lib.sh"
+for b in /sys/class/backlight/*; do [ -e "$b/brightness" ] && seg "$yellow" '\uf185' "$((($(< "$b/brightness") * 100 + $(< "$b/max_brightness") / 2) / $(< "$b/max_brightness")))%"; break; done
